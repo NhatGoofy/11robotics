@@ -165,6 +165,7 @@ void pre_auton() {
     while (Inertial11.isCalibrating()) {
     wait(100, msec);} 
   chassis.set_coordinates(-61.8,0,270);
+  reset_khop();
   //chassis.set_coordinates(0,0,0);
   khop.setVelocity(100,percent);
   motornang.setVelocity(100,percent);
@@ -172,7 +173,7 @@ void pre_auton() {
   toggle2.setPosition(0,deg);
   khop.stop(hold);
   motornang.setPosition(0, deg);
-  reset_khop();
+  khop.spinToPosition(-40, deg,false);
   
   void hienThiCamBien(); // code hiển thị góc khớp
 

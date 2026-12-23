@@ -215,7 +215,7 @@ odom_constants();
  chassis.drive_to_point(-41, -35.7,4,8,5);
  chassis.drive_to_point(-47.7, -41.9,0,4,5);                                      // gap pin 3
  wait(0.5, sec);
- motornang.spinToPosition(-800,deg,false);
+ motornang.spinToPosition(-750,deg,false);
  chassis.turn_to_angle(180,7); 
  chassis.drive_to_point(-45.3, -26.5);
  motornang.spinToPosition(-300,deg);

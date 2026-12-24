@@ -182,48 +182,48 @@ odom_constants();
  motornang.spinToPosition(-300, deg,false);
  wait(0.1,sec);
  chassis.drive_to_point(-46.5,0);
- chassis.turn_to_point(-46.5,10);
- chassis.drive_to_point(-46.5, -18.5);
+ chassis.turn_to_point(-46.5,-10);
+ chassis.drive_to_point(-46.5, 18.5);
  motornang.spinToPosition(-40, deg);
  gap.set(false);
- chassis.set_coordinates(-46.5, -18.5, 0);
+ chassis.set_coordinates(-46.5, 18.5, 0);
  Brain.Screen.printAt(1,120,"Pin 1: %.2f s\n", autonTimer.time(sec));
  wait(0.08,sec);
- chassis.drive_to_point(-47,-7);
+ chassis.drive_to_point(-47,7);
  motornang.spinToPosition(0,deg,false);
- chassis.turn_to_point(-70,23);
+ chassis.turn_to_point(-70,-23);
  batAutoGap();
- chassis.drive_to_point(-33, -17.5,3.5,8,5);
- chassis.drive_to_point(-27.7, -21.35,0,3.5,5); // looix tuw chassis.drive_to_point(-27.8, -21.6); tro len
+ chassis.drive_to_point(-33, 17.5,3.5,8,5);
+ chassis.drive_to_point(-27.7, 21.35,0,3.5,5); // looix tuw chassis.drive_to_point(-27.8, -21.6); tro len
                                    // gap pin 2
  wait(400,msec);
  motornang.spinToPosition(-600,deg,false);
- chassis.drive_to_point(-29.7,-23.5);
+ chassis.drive_to_point(-29.7,23.5);
  wait(0.2, sec);
- chassis.turn_to_point(0,-19);
- chassis.drive_to_point(-42, -23);
+ chassis.turn_to_point(0,19);
+ chassis.drive_to_point(-42, 23);
  motornang.spinToPosition(-200,deg,false);
  wait(0.25, sec);
  nhaGap();
- chassis.set_coordinates(-40, -23, 90);
+ chassis.set_coordinates(-40, 23, 90);
  Brain.Screen.printAt(1,140,"Pin 2: %.2f s\n", autonTimer.time(sec));
  wait(0.05,sec);
  motornang.spinToPosition(0,deg,false);
- chassis.drive_to_point(-29,-21.4);
- chassis.turn_to_point(-15,-3);
+ chassis.drive_to_point(-29,21.4);
+ chassis.turn_to_point(-15,3);
  batAutoGap();
- chassis.drive_to_point(-41, -35.7,4,8,5);
- chassis.drive_to_point(-47.7, -41.9,0,4,5);                                      // gap pin 3
+ chassis.drive_to_point(-41, 35.7,4,8,5);
+ chassis.drive_to_point(-47.7, 41.9,0,4,5);                                      // gap pin 3
  wait(0.5, sec);
  motornang.spinToPosition(-750,deg,false);
  chassis.turn_to_angle(180,7); 
- chassis.drive_to_point(-45.3, -26.5);
+ chassis.drive_to_point(-45.3, 26.5);
  motornang.spinToPosition(-300,deg);
  wait(0.1, sec);
  nhaGap();
  Brain.Screen.printAt(1,160,"Pin 3: %.2f s\n", autonTimer.time(sec));
  wait(0.1, sec);
- chassis.drive_to_point(-45,-59);
+ chassis.drive_to_point(-45,59);
  
 }
 

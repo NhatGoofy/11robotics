@@ -174,7 +174,6 @@ void pre_auton() {
   to3.setPosition(0, deg);
   khop.stop(hold);
   motornang.setPosition(0, deg);
-  khop.spinToPosition(-30, deg, false);
   void hienThiCamBien(); // code hiển thị góc khớp
 
   while (!auto_started) {

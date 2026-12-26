@@ -200,7 +200,7 @@ odom_constants();
  motornang.spinToPosition(-600,deg,false);
  wait(0.2, sec);
  chassis.turn_to_point(0,16.5);
- chassis.drive_to_point(-42, 24);
+ chassis.drive_to_point(-42, 24,0,5.5,5);
  motornang.spinToPosition(-200,deg,false);
  wait(0.25, sec);
  nhaGap();

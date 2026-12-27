@@ -130,7 +130,7 @@ int camBienGap() {
         if (autoGap && Distance1.isObjectDetected()) {
             double d = Distance1.objectDistance(mm);
 
-            if (d > 0 && d <= 90) {
+            if (d > 0 && d <= 100) {
                 gap.set(true);
                 autoGap = false;
             }

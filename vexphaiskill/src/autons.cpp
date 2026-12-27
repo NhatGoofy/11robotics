@@ -45,7 +45,7 @@ void default_constants(){
 void odom_constants(){
   default_constants();
   chassis.heading_max_voltage = 5;
-  chassis.drive_max_voltage = 10;
+  chassis.drive_max_voltage = 8;
   chassis.drive_settle_error = 3;
   chassis.boomerang_lead = .5;
   chassis.drive_min_voltage = 0;
@@ -170,8 +170,7 @@ chassis.drive_to_point(0,0);
 }
 
 void point_40(){
-  chan.set(true);
-showAutonTime = true;
+  showAutonTime = true;
   timer autonTimer;
 autonTimer.reset();
 odom_constants();
@@ -213,7 +212,7 @@ odom_constants();
  chassis.turn_to_point(-15,-3);
  batAutoGap();
  chassis.drive_to_point(-41, -35.9,3,8,5);
- chassis.drive_to_point(-47.4, -42.8,0,2.8,5);                                      // gap pin 3
+ chassis.drive_to_point(-47.7, -42.8,0,2.8,5);                                      // gap pin 3
  wait(0.5, sec);
  motornang.spinToPosition(-750,deg,false);
  chassis.turn_to_angle(180,7); 
@@ -223,19 +222,18 @@ odom_constants();
  nhaGap();
  Brain.Screen.printAt(1,160,"Pin 3: %.2f s\n", autonTimer.time(sec));
  wait(0.1, sec);
-  motornang.spinToPosition(0, deg,false);
+ chassis.drive_max_voltage = 6;
  chassis.drive_to_point(-46,-61,0,9,6);
- chassis.set_coordinates(-45,-61,180);
+ chassis.set_coordinates(-45,-60.5,180);
  wait(0.3,sec);
- chassis.drive_to_point(-45,-59);
+ motornang.spinToPosition(0, deg,false);
+ chassis.drive_to_pose(-62,-59,270); 
  int gocnang = 0;
+ double saiso= 0.5;
  for (int i = 0; i < 2; i++) {
  
  khop.spinToPosition(0, deg, false);
- chassis.turn_to_angle(90);
- chassis.drive_to_point(-62,-59);//nếu ko đc thì sửa thành chassis.drive_to_point(-62,-59)
- chassis.set_coordinates(-61.5, -59,90);
- gap.set(true); //có thể thêm code đợi nếu gắp k đc
+  gap.set(true); //có thể thêm code đợi nếu gắp k đc
  wait(0.3, sec);
  chassis.drive_to_point(-48,-59);
  chassis.turn_to_point(-48, -70);
@@ -248,6 +246,8 @@ odom_constants();
  chassis.drive_to_point(-48,-59);
  motornang.spinToPosition(0,deg,false);
  gocnang=+200;
+ chassis.turn_to_angle(90);
+ chassis.drive_to_point(-62, -59);
  }
  khop.spinToPosition(0,deg,false);
  chassis.turn_to_point(0,-59);
@@ -260,15 +260,18 @@ odom_constants();
  motornang.spinToPosition(50,deg,false);
  gap.set(false);
  chassis.drive_to_point(-45,-59);
+ chassis.turn_to_angle(90);
+ chassis.drive_to_point(-62,-59); //nếu ko đc thì sửa thành chassis.drive_to_point(-62,-59)
+
 
  
  int gocnang2 = 0;
+ double saiso1 = 0;
  for (int i = 0; i < 2; i++) {
  
  khop.spinToPosition(0, deg, false);
  chassis.turn_to_point(0,-59);
- chassis.drive_to_point(-61.75,-59);//nếu ko đc thì sửa thành chassis.drive_to_point(-62,-59)
- chassis.set_coordinates(-61.75, -59,90);
+ chassis.drive_to_point(-61.75,-59+saiso1);//nếu ko đc thì sửa thành chassis.drive_to_point(-62,-59)
  gap.set(true); //có thể thêm code đợi nếu gắp k đc
  wait(0.3, sec);
  motornang.spinToPosition(-400-gocnang2,deg,false);
@@ -280,6 +283,7 @@ odom_constants();
  wait(0.3, sec);
  chassis.drive_to_point(-45,-59);
  motornang.spinToPosition(0,deg,false);
+ saiso1 +=0.2;
  }
 }
 

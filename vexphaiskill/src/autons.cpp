@@ -14,11 +14,11 @@ void default_constants(){
   ///chassis.set_heading_constants(6, 0.8, 0, 1.0, 0);
  // chassis.set_turn_constants(12, 0.3, .03, 3, 15); 
 // Each constant set is in the form of (maxVoltage, kP, kI, kD, startI).
- chassis.set_drive_constants(10, 0.9,0.0 , 6.8, 0.2);
-  chassis.set_heading_constants(5, 0.8, 0.0, 5.5, 0);
+ chassis.set_drive_constants(5.5, 0.9,0.0018 , 6.8, 0.2);
+  chassis.set_heading_constants(5, 0.8, 0.001, 5.4, 0);
  // chassis.set_turn_constants(12, .4, .03, 3, 15);
-  chassis.set_turn_constants(12, 0.3, 0.02, 2.05, 5);
-  //chassis.set_swing_constants(12, .3, .001, 2, 15);
+  chassis.set_turn_constants(12, 0.3, 0.02, 2.1, 5);
+  //chassis.set_swing_constants(12, .3, .001, 2, 15
 
 
   // Each exit condition set is in the form of (settle_error, settle_time, timeout).
@@ -45,7 +45,7 @@ void default_constants(){
 void odom_constants(){
   default_constants();
   chassis.heading_max_voltage = 5;
-  chassis.drive_max_voltage = 8;
+  chassis.drive_max_voltage = 5.5;
   chassis.drive_settle_error = 3;
   chassis.boomerang_lead = .5;
   chassis.drive_min_voltage = 0;
@@ -170,7 +170,7 @@ chassis.drive_to_point(0,0);
 }
 
 void point_40(){
-  showAutonTime = true;
+showAutonTime = true;
   timer autonTimer;
 autonTimer.reset();
 odom_constants();
@@ -179,22 +179,28 @@ odom_constants();
  khop.stop(hold);
  wait(0.2, sec);
  khop.spinToPosition(-48, deg,false);
- motornang.spinToPosition(-300, deg,false);
+ motornang.spinToPosition(-280, deg,false);
  wait(0.1,sec);
- chassis.drive_to_point(-46.5,0);
- chassis.turn_to_point(-46.5,10);
- chassis.drive_to_point(-46.5, -19);
- motornang.spinToPosition(-40, deg);
+ chassis.drive_to_point(-47,0);
+ chassis.turn_to_angle(0);
+ chassis.drive_to_point(-47, -19,0,5.5,5);;
+ chassis.drive_stop(brake);
+ motornang.spinToPosition(-100, deg);
+ wait(0.1, sec);
  gap.set(false);
  chassis.set_coordinates(-46.5, -18.5, 0);
+ wait(0.2,sec);
  Brain.Screen.printAt(1,120,"Pin 1: %.2f s\n", autonTimer.time(sec));
- wait(0.08,sec);
+ wait(0.3,sec);
  chassis.drive_to_point(-47,-7);
  motornang.spinToPosition(0,deg,false);
  chassis.turn_to_point(-70,23);
  batAutoGap();
- chassis.drive_to_point(-33, -17.5,3,8,5);
- chassis.drive_to_point(-27.7, -20.7,0,3,5); // looix tuw chassis.drive_to_point(-27.8, -21.6); tro len
+ chassis.drive_to_point(-33, -17.9,3,6,5);
+ chassis.drive_to_point(-27, -22.1,0,3,5); // looix tuw chassis.drive_to_point(-27.8, -21.6); tro len
+ Brain.Screen.printAt(180, 120, "X: %.2f", chassis.get_X_position());
+Brain.Screen.printAt(180, 140, "Y: %.2f", chassis.get_Y_position());
+ 
                                    // gap pin 2
  wait(150,msec);
  motornang.spinToPosition(-600,deg,false);
@@ -204,41 +210,45 @@ odom_constants();
  motornang.spinToPosition(-200,deg,false);
  wait(0.25, sec);
  nhaGap();
- chassis.set_coordinates(-40, -22, 90);
+ wait(0.25, sec);
+ Brain.Screen.printAt(1, 180, "Heading: %.2f", chassis.get_absolute_heading());
+ chassis.set_coordinates(-40, -22, 85);
  Brain.Screen.printAt(1,140,"Pin 2: %.2f s\n", autonTimer.time(sec));
- wait(0.05,sec);
+ wait(0.15, sec);
  motornang.spinToPosition(0,deg,false);
  chassis.drive_to_point(-29,-21.4);
  chassis.turn_to_point(-15,-3);
  batAutoGap();
- chassis.drive_to_point(-41, -35.9,3,8,5);
- chassis.drive_to_point(-47.7, -42.8,0,2.8,5);                                      // gap pin 3
- wait(0.5, sec);
+ chassis.drive_to_point(-40.5, -36,3,6,5);
+ chassis.drive_to_point(-45.9, -43.1,0,2.6,5);                                      // gap pin 3
+ Brain.Screen.printAt(180, 120, "X: %.2f", chassis.get_X_position());
+Brain.Screen.printAt(180, 140, "Y: %.2f", chassis.get_Y_position());
+ wait(0.15, sec);
  motornang.spinToPosition(-750,deg,false);
  chassis.turn_to_angle(180,7); 
- chassis.drive_to_point(-45.3, -26.5);
- motornang.spinToPosition(-300,deg);
+ chassis.drive_to_point(-46, -24.9,0,7,5);
+ motornang.spinToPosition(-150,deg);
  wait(0.1, sec);
  nhaGap();
+ Brain.Screen.printAt(1, 200, "Heading: %.2f", chassis.get_absolute_heading());
  Brain.Screen.printAt(1,160,"Pin 3: %.2f s\n", autonTimer.time(sec));
  wait(0.1, sec);
  chassis.drive_max_voltage = 6;
- chassis.drive_to_point(-46,-61,0,9,6);
+ chassis.drive_to_point(-46,-62.5,0,9,6);
  chassis.set_coordinates(-45,-60.5,180);
  wait(0.3,sec);
  motornang.spinToPosition(0, deg,false);
- chassis.drive_to_pose(-62,-59,270); 
+ chassis.drive_to_pose(-65,-59,270); 
  int gocnang = 0;
- double saiso= 0.5;
  for (int i = 0; i < 2; i++) {
- 
- khop.spinToPosition(0, deg, false);
+
   gap.set(true); //có thể thêm code đợi nếu gắp k đc
  wait(0.3, sec);
+ motornang.spinToPosition(-400-gocnang,deg,false);
+ wait(0.1, sec);
  chassis.drive_to_point(-48,-59);
  chassis.turn_to_point(-48, -70);
  khop.spinToPosition(600, deg, false);
- motornang.spinToPosition(-400-gocnang,deg,false);
  chassis.drive_to_point(-48,-28.5);
  motornang.spinToPosition(-100,deg,false);
  gap.set(false);
@@ -246,6 +256,7 @@ odom_constants();
  chassis.drive_to_point(-48,-59);
  motornang.spinToPosition(0,deg,false);
  gocnang=+200;
+ khop.spinToPosition(-30, deg, false);
  chassis.turn_to_angle(90);
  chassis.drive_to_point(-62, -59);
  }

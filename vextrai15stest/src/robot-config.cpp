@@ -33,6 +33,8 @@ motor motornangP = motor(PORT9,true);
 motor_group motornang = motor_group(motornangP,motornangT); // motor len xuong
 digital_out gap = digital_out(Brain.ThreeWirePort.B);
 digital_out gat = digital_out(Brain.ThreeWirePort.A);
+digital_out chan = digital_out(Brain.ThreeWirePort.C);
+
 
 motor khop = motor(PORT10,false);
 motor toggle2 = motor(PORT11,true);

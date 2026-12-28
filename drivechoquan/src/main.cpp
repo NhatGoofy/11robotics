@@ -266,11 +266,52 @@ void autonomous(void) {
 /*---------------------------------------------------------------------------*/
 
 void usercontrol(void) {
+  gat.set(true);
   int lastKhopButton = 0;
+   int buttonCount = 0;
+  bool buttonPressed = false;
+  int chancount =  0;
+  bool chanpressed = false;
 
   // User control code here, inside the loop
 while (1) {
-      
+    if (Controller1.ButtonX.pressing()){
+      if(!buttonPressed) {
+        buttonCount++;
+        buttonPressed = true;
+        if (buttonCount == 1){
+          gat.set(true);
+          wait(0.5,sec);
+        }
+        else if (buttonCount == 2){
+          gat.set(false);
+          buttonCount = 0;
+          wait(0.5, sec);
+      }
+    }
+    else {
+      buttonPressed = false;
+    }
+    }
+     if (Controller1.ButtonRight.pressing()) {
+        if (!chanpressed) {
+            chancount++;
+            chanpressed = true;
+
+            if (chancount == 1) {
+                chan.set(true);
+                wait(0.5, sec);
+            }
+            else if (chancount == 2) {
+                chan.set(false);
+                chancount = 0;
+                wait(0.5, sec);
+            }
+        }
+    }
+    else {
+        chanpressed = false;
+    }
     if (Controller1.ButtonR2.pressing()) {
       motornang.spin(forward);
     }
@@ -280,20 +321,20 @@ while (1) {
     else {
      motornang.stop(brake);
     }
+   int khopButton = 0;
+
+    if(Controller1.ButtonL2.pressing()) {
+      gap.set(true);
+          }
+    if (Controller1.ButtonB.pressing()) {
+     gap.set(false);
+    }
     if (Controller1.ButtonA.pressing()){
       toggle2.spin(reverse);
     }
     else {
      toggle2.stop();
     }
-    if(Controller1.ButtonL2.pressing()) {
-     gap.set(true);
-    }
-    if(Controller1.ButtonB.pressing()) {
-     gap.set(false);
-    }
-     int khopButton = 0;
-
 if (Controller1.ButtonL1.pressing()) {
     khopButton = 1;
 }
@@ -303,6 +344,7 @@ else if (Controller1.ButtonDown.pressing()) {
 else if (Controller1.ButtonY.pressing()) {
     khopButton = 3;
 }
+
 
 if (khopButton != lastKhopButton) {
 

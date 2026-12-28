@@ -37,6 +37,7 @@ extern digital_out gat;
 extern motor khop;
 extern distance Distance1;
 extern rotation RotationKhop;
+extern digital_out chan;
 
 
 /**

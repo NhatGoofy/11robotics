@@ -17,7 +17,7 @@ void default_constants(){
  chassis.set_drive_constants(12, 0.9,0.0 , 6.8, 0.2);
   chassis.set_heading_constants(5, 0.8, 0.0, 5.5, 0);
  // chassis.set_turn_constants(12, .4, .03, 3, 15);
-  chassis.set_turn_constants(12, 0.3, 0.02, 2.05, 5);
+  chassis.set_turn_constants(12, 0.3, 0.02, 2.1, 5);
   //chassis.set_swing_constants(12, .3, .001, 2, 15);
 
 
@@ -162,11 +162,10 @@ wait(0.5,sec);
 chassis.turn_to_angle(90);
 }
 void testdrive1(){
+  odom_constants();
 chassis.set_coordinates(0,0,0);
 wait(0.5,sec);
 chassis.drive_to_point(0, 30);
-wait(1,sec);
-chassis.drive_to_point(0,0);
 }
 
 void point_40(){

@@ -36,6 +36,7 @@ extern rotation rotation15;
 extern motor toggle2;
 extern digital_out gap;
 extern digital_out gat;
+extern digital_out chan;
 extern motor khop;
 extern distance Distance1;
 

@@ -43,7 +43,7 @@ Drive chassis(
 //HOLONOMIC_TWO_ROTATION
 //
 //Write it here:
-TANK_ONE_FORWARD_ROTATION,
+TANK_TWO_ROTATION,
 
 //Add the names of your Drive motors into the motor groups below, separated by commas, i.e. motor_group(Motor1,Motor2,Motor3).
 //You will input whatever motor names you chose when you configured your robot using the sidebar configurer, they don't have to be "Motor1" and "Motor2".
@@ -292,8 +292,8 @@ while (1) {
      motornang.stop(brake);
     }
     if (Controller1.ButtonA.pressing()){
-      toggle2.spin(reverse);
-    }
+      testdrive1();
+        }
     else {
      toggle2.stop();
     }
@@ -301,8 +301,7 @@ while (1) {
      gap.set(true);
     }
     if(Controller1.ButtonB.pressing()) {
-     gap.set(false);
-    }
+     drive_test();    }
      int khopButton = 0;
 
 if (Controller1.ButtonL1.pressing()) {

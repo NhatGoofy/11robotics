@@ -103,10 +103,10 @@ PORT12,
 PORT15,
 
 //Sideways tracker diameter (reverse to make the direction switch):
-2,
+-2,
 
 //Sideways tracker center distance (positive distance is behind the center of the robot, negative is in front):
-1.97
+1.77
 
 );
 
@@ -130,9 +130,11 @@ int camBienGap() {
         if (autoGap && Distance1.isObjectDetected()) {
             double d = Distance1.objectDistance(mm);
 
-            if (d > 0 && d <= 110) {
+            if (d > 0 && d <= 118) {
                 gap.set(true);
                 autoGap = false;
+                wait(0.1, sec);
+                motornang.spinFor( reverse, 80 ,deg);
             }
         }
 
@@ -164,7 +166,7 @@ void pre_auton() {
   Inertial11.calibrate();
     while (Inertial11.isCalibrating()) {
     wait(100, msec);} 
-  chassis.set_coordinates(-61,0,270);
+  chassis.set_coordinates(-61.5,0,270);
   //chassis.set_coordinates(0,0,0);
   khop.setVelocity(100,percent);
   khop.setPosition(0,deg);

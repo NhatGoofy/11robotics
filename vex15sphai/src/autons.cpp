@@ -198,8 +198,8 @@ odom_constants();
  batAutoGap();
  chassis.drive_to_point(-33, -17.9,3,6,5);
  chassis.drive_to_point(-27, -22.1,0,3,5); // looix tuw chassis.drive_to_point(-27.8, -21.6); tro len
- Brain.Screen.printAt(180, 120, "X: %.2f", chassis.get_X_position());
-Brain.Screen.printAt(180, 140, "Y: %.2f", chassis.get_Y_position());
+ Brain.Screen.printAt(180, 80, "X: %.2f", chassis.get_X_position());
+Brain.Screen.printAt(180, 100, "Y: %.2f", chassis.get_Y_position());
  
                                    // gap pin 2
  wait(150,msec);
@@ -211,16 +211,17 @@ Brain.Screen.printAt(180, 140, "Y: %.2f", chassis.get_Y_position());
  wait(0.25, sec);
  nhaGap();
  wait(0.25, sec);
+ double targetHeading = chassis.get_absolute_heading();
  Brain.Screen.printAt(1, 180, "Heading: %.2f", chassis.get_absolute_heading());
- chassis.set_coordinates(-40, -22, 85);
+ chassis.set_coordinates(-40, -22, targetHeading);
  Brain.Screen.printAt(1,140,"Pin 2: %.2f s\n", autonTimer.time(sec));
  wait(0.15, sec);
  motornang.spinToPosition(0,deg,false);
  chassis.drive_to_point(-29,-21.4);
  chassis.turn_to_point(-15,-3);
  batAutoGap();
- chassis.drive_to_point(-40.5, -36,3,6,5);
- chassis.drive_to_point(-45.9, -43.1,0,2.6,5);                                      // gap pin 3
+ chassis.drive_to_point(-40.5, -38.9,3,6,5);
+ chassis.drive_to_point(-46.7, -46,0,2.6,5);                                      // gap pin 3
  Brain.Screen.printAt(180, 120, "X: %.2f", chassis.get_X_position());
 Brain.Screen.printAt(180, 140, "Y: %.2f", chassis.get_Y_position());
  wait(0.15, sec);
